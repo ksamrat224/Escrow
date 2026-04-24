@@ -1,10 +1,12 @@
 #![allow(unexpected_cfgs)]
 
+extern crate anchor_lang;
+
 use anchor_litesvm::{AnchorLiteSVM, Signer};
 use litesvm_utils::{AssertionHelpers, TestHelpers};
 use anchor_lang::system_program;
-use spl_associated_token_account::get_associated_token_address;
-use spl_token;
+use spl_associated_token_account_interface::address::get_associated_token_address;
+use spl_token_interface;
 
 // Generate client modules from the program using declare_program!
 anchor_lang::declare_program!(anchor_escrow);
@@ -67,8 +69,8 @@ fn test_escrow_make_and_take() {
             mint_b: mint_b.pubkey(),
             maker_ata_a,
             vault,
-            associated_token_program: spl_associated_token_account::id(),
-            token_program: spl_token::id(),
+            associated_token_program: spl_associated_token_account_interface::program::id(),
+            token_program: spl_token_interface::id(),
             system_program: system_program::ID,
         })
         .args(anchor_escrow::client::args::Make {
@@ -105,8 +107,8 @@ fn test_escrow_make_and_take() {
             taker_ata_a,
             taker_ata_b,
             maker_ata_b,
-            associated_token_program: spl_associated_token_account::id(),
-            token_program: spl_token::id(),
+            associated_token_program: spl_associated_token_account_interface::program::id(),
+            token_program: spl_token_interface::id(),
             system_program: system_program::ID,
         })
         .args(anchor_escrow::client::args::Take {})
