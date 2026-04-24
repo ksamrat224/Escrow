@@ -6,9 +6,9 @@ pub mod instructions;
 pub use instructions::*;
 pub mod state;
 
-declare_id!("2uZhamt28hqbdkT7brhtYH7z57DN1WxEnbyPjVy25CYy");
+declare_id!("8grF973ZHsxYS9MaGQ3GEbChU3i1C4vtxVq9cms9VbBB");
 
-#[program]
+#[program] // this is the entry point of our program, it is where we define the functions that will be called by the client, and the instructions that will be executed when those functions are called.
 pub mod anchor_escrow {
     use super::*;
     pub fn make(ctx: Context<Make>, seed: u64, receive: u64, amount: u64) -> Result<()> {
